@@ -17,7 +17,9 @@ Python 3.9+ · Pillow
 
 </div>
 
-![일반 텍스트로 보이는 Markdown 표와 PNG로 렌더링한 결과](https://raw.githubusercontent.com/elfenomenokim/table-png/main/docs/demo/hero.png)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/elfenomenokim/table-png/main/docs/demo/hero.png" width="900" alt="일반 텍스트로 보이는 Markdown 표와 PNG로 렌더링한 결과">
+</p>
 
 ## 설치
 

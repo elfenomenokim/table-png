@@ -17,7 +17,9 @@ Python 3.9+ · Pillow
 
 </div>
 
-![A plain-text Markdown table beside its rendered PNG](https://raw.githubusercontent.com/elfenomenokim/table-png/main/docs/demo/hero.png)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/elfenomenokim/table-png/main/docs/demo/hero.png" width="900" alt="A plain-text Markdown table beside its rendered PNG">
+</p>
 
 ## Install
 
