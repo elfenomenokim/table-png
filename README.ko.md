@@ -60,9 +60,9 @@ $ table-png docs/demo/status.json --out /tmp/table-status-json.png --title "Serv
 일부 메신저나 알림은 마크다운 표를 그대로 세로줄 문자로 보여 줍니다. `table-png`는 셀을 이미지로 그립니다. macOS, Linux, Windows에서 한글 폰트와 이모지 폰트를 찾아 쓰며, 한글 폰트가 없으면 사용할 옵션을 알려 줍니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/elfenomenokim/table-png/main/docs/diagrams/render-flow.dark.ko.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/elfenomenokim/table-png/main/docs/diagrams/render-flow.light.ko.svg">
-  <img alt="Markdown, CSV, JSON 표 데이터가 PNG 이미지가 됩니다" src="https://raw.githubusercontent.com/elfenomenokim/table-png/main/docs/diagrams/render-flow.light.ko.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/elfenomenokim/table-png/main/docs/diagrams/render-flow.dark.ko.png">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/elfenomenokim/table-png/main/docs/diagrams/render-flow.light.ko.png">
+  <img src="https://raw.githubusercontent.com/elfenomenokim/table-png/main/docs/diagrams/render-flow.light.ko.png" width="560" alt="Markdown, CSV, JSON 표를 40행까지는 PNG 한 장으로, 더 길면 여러 장으로 그리는 그림">
 </picture>
 
 셀 내용은 칸 너비에 맞춰 줄바꿈합니다. 기본값인 40행을 넘으면 PNG를 여러 장으로 나눕니다. 너비는 720–1600픽셀 범위로 맞춰집니다.
@@ -76,13 +76,18 @@ $ table-png docs/demo/status.json --out /tmp/table-status-json.png --title "Serv
 | `-f`, `--format` | `auto` | `auto`, `markdown`, `csv`, `json` |
 | `--title TEXT` | 없음 | 표 위 제목 |
 | `-w`, `--width PX` | `1080` | 이미지 너비, 720–1600으로 제한 |
+| `--font-size PX` | `30` | 본문 글자 크기 |
 | `--rows-per-page N` | `40` | 이미지 한 장에 넣을 행 수 |
 | `--theme` | `light` | `light` 또는 `dark` |
+| `--font PATH` | 컴퓨터에서 찾음 | 한글이 있는 글꼴. `TABLE_PNG_FONT`로도 지정 |
+| `--emoji-font PATH` | 컴퓨터에서 찾음 | 컬러 이모지 글꼴. `TABLE_PNG_EMOJI_FONT`로도 지정 |
 | `--json` | 끔 | 이미지 경로와 크기를 JSON으로 출력 |
 
 ## 지원 범위
 
 Pillow와 사용할 수 있는 폰트가 필요합니다. macOS, Ubuntu 24.04, Windows 11에서 사용했습니다. Windows에서는 국기 이모지가 국가 코드 글자로 나오고, 가족 이모지 조합은 얼굴별로 나뉘어 보입니다.
+
+선택한 너비에 열이 너무 많으면 렌더링이 실패합니다. `--width`를 늘리거나 열을 줄이세요.
 
 ## 기여
 
@@ -91,5 +96,3 @@ Pillow와 사용할 수 있는 폰트가 필요합니다. macOS, Ubuntu 24.04, W
 ## 라이선스
 
 MIT입니다. [LICENSE](LICENSE)를 보세요.
-
-선택한 너비에 열이 너무 많으면 렌더링이 실패합니다. `--width`를 늘리거나 열을 줄이세요.

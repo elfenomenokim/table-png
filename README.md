@@ -60,9 +60,9 @@ $ table-png docs/demo/status.json --out /tmp/table-status-json.png --title "Serv
 Some chat, notification and image-only fields display Markdown pipes as text. `table-png` draws the cells into an image. It searches for CJK-capable text and emoji fonts on macOS, Linux and Windows; when a CJK font is missing, it reports the font option to use.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/elfenomenokim/table-png/main/docs/diagrams/render-flow.dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/elfenomenokim/table-png/main/docs/diagrams/render-flow.light.svg">
-  <img alt="Markdown, CSV or JSON table data becomes a PNG image" src="https://raw.githubusercontent.com/elfenomenokim/table-png/main/docs/diagrams/render-flow.light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/elfenomenokim/table-png/main/docs/diagrams/render-flow.dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/elfenomenokim/table-png/main/docs/diagrams/render-flow.light.png">
+  <img src="https://raw.githubusercontent.com/elfenomenokim/table-png/main/docs/diagrams/render-flow.light.png" width="560" alt="A Markdown, CSV or JSON table is drawn as one PNG up to 40 rows, and as several PNGs when it is longer">
 </picture>
 
 Cells wrap to fit the image. Tables longer than `--rows-per-page` (40 by default) produce numbered PNG pages. Width is clamped to 720–1600 pixels.
@@ -76,13 +76,18 @@ Cells wrap to fit the image. Tables longer than `--rows-per-page` (40 by default
 | `-f`, `--format` | `auto` | `auto`, `markdown`, `csv` or `json` |
 | `--title TEXT` | none | Text above the table |
 | `-w`, `--width PX` | `1080` | Image width, clamped to 720–1600 |
+| `--font-size PX` | `30` | Body text size |
 | `--rows-per-page N` | `40` | Rows in each image |
 | `--theme` | `light` | `light` or `dark` |
+| `--font PATH` | found on the computer | Text font with Korean, Chinese and Japanese; or set `TABLE_PNG_FONT` |
+| `--emoji-font PATH` | found on the computer | Colour emoji font; or set `TABLE_PNG_EMOJI_FONT` |
 | `--json` | off | Print output path and image dimensions as JSON |
 
 ## Limits
 
 Pillow and a suitable local font are required. This project has been exercised on macOS, Ubuntu 24.04 and Windows 11. On Windows, flag emoji render as country letters and family emoji sequences render as separate faces.
+
+Tables with too many columns for the selected width are rejected; increase `--width` or reduce the columns.
 
 ## Contributing
 
@@ -91,5 +96,3 @@ Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for
 ## License
 
 MIT. See [LICENSE](LICENSE).
-
-Tables with too many columns for the selected width are rejected; increase `--width` or reduce the columns.

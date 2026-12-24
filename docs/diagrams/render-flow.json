@@ -1,0 +1,56 @@
+{
+ "out": "render-flow.{theme}{ko}",
+ "width": 560,
+ "accent": ["#7E22CE", "#D8B4FE"],
+ "stack": [
+  {
+   "cols": [
+    [
+     {
+      "box": "Markdown"
+     }
+    ],
+    [
+     {
+      "box": "CSV"
+     }
+    ],
+    [
+     {
+      "box": "JSON"
+     }
+    ]
+   ],
+   "gap": 14
+  },
+  {
+   "arrow": ["a table in any of these", "이 중 하나로 된 표"]
+  },
+  {
+   "box": ["table-png draws it", "table-png가 그림으로 그림"],
+   "note": ["long cells wrap; Korean and emoji show", "긴 칸은 줄을 바꾸고 한글과 이모지도 나옴"],
+   "look": "accent"
+  },
+  {
+   "arrow": ""
+  },
+  {
+   "cols": [
+    [
+     {
+      "box": ["One PNG", "PNG 한 장"],
+      "note": ["up to 40 rows", "40행까지"],
+      "look": "soft"
+     }
+    ],
+    [
+     {
+      "box": ["Several PNGs", "PNG 여러 장"],
+      "note": ["for a longer table", "더 긴 표일 때"]
+     }
+    ]
+   ],
+   "gap": 14
+  }
+ ]
+}
