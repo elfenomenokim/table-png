@@ -6,7 +6,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, features
 
 from .fonts import (
     BASE_FONT_SIZE,
@@ -285,6 +285,36 @@ def _emoji_font_hint() -> None:
         file=sys.stderr,
     )
 
+def _needs_shaping(cluster: str) -> bool:
+    """Flags, skin tones, keycaps and joined people are several codepoints drawn as one glyph."""
+    return any(
+        character in "\u200d\u20e3"
+        or 0x1F1E6 <= ord(character) <= 0x1F1FF
+        or 0x1F3FB <= ord(character) <= 0x1F3FF
+        or 0xE0020 <= ord(character) <= 0xE007F
+        for character in cluster
+    )
+
+
+@lru_cache(maxsize=1)
+def _shaping_hint() -> None:
+    """Pillow joins those codepoints only when it can load the fribidi library; say so once."""
+    import sys
+
+    if features.check("raqm") or sys.platform == "win32":
+        return
+    fix = (
+        "brew install fribidi (Apple Silicon: then set DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib)"
+        if sys.platform == "darwin"
+        else "install fribidi (Debian/Ubuntu: libfribidi0)"
+    )
+    print(
+        "table-png: flags, skin tones and joined emoji are drawn wrong without the "
+        f"fribidi library; {fix}.",
+        file=sys.stderr,
+    )
+
+
 def _resolved_runs(
     text: str,
     primary: ImageFont.ImageFont,
@@ -304,6 +334,8 @@ def _resolved_runs(
         if not emoji:
             _append_plain(resolved, run, primary)
             continue
+        if _needs_shaping(run):
+            _shaping_hint()
         if _emoji_supports(run):
             asset = _emoji_asset(run, line_height)
             if asset is not None:

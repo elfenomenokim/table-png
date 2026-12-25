@@ -20,6 +20,7 @@ Goal: `table-png` turns a Markdown, CSV or JSON table into a PNG (correct Korean
    - `table-png: command not found`: `~/.local/bin` is not on PATH (step 2).
    - `no CJK-capable font found` (exit 1): install a font (step 1) or pass `--font /real/path.ttf`; do not invent a path.
    - Boxes instead of emoji: no emoji font; install it or pass `--emoji-font`.
+   - Boxes or separate parts for flags, skin tones or joined emoji (stderr names the `fribidi` library): on macOS `brew install fribidi`, and on Apple Silicon run with `DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib`; on Debian or Ubuntu `sudo apt install libfribidi0` (tell the user before using sudo).
    - Wrong columns: force `--format markdown|csv|json`, since detection can guess wrong.
 
 ## Repository work
@@ -27,7 +28,7 @@ Goal: `table-png` turns a Markdown, CSV or JSON table into a PNG (correct Korean
 - Python package: `src/table_png/`; CLI: `src/table_png/cli.py`; renderer: `src/table_png/render.py`.
 - Run from this directory with `python -m table_png --help` or install the checkout with `python -m pip install -e .`.
 - The only runtime dependency is Pillow. Keep parsing, font choice and drawing in their current modules.
-- No test or lint command is configured in this repository. Do not claim additional platform coverage from a local macOS run.
+- Run `python -m pytest tests` after changing emoji handling; there is no lint command. Do not claim additional platform coverage from a local macOS run.
 - Preserve explicit font selection and the current failure message when a CJK font cannot be found.
 - Demo inputs belong under `docs/demo/`; use made-up service rows and do not put user tables in committed examples.
 

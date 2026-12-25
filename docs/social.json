@@ -1,6 +1,6 @@
 {
   "name": "table-png",
-  "sentence": "A command-line tool that renders Markdown, CSV or JSON tables as PNG images for places that do not display tables.",
+  "sentence": "Your table shows up as pipes and dashes? Turn it into a clean image.",
   "tag": "PYTHON · PILLOW",
   "terminal": [
     "$ cd /tmp",

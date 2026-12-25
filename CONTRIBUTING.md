@@ -20,7 +20,7 @@ python3 -m pip install -e .
 table-png docs/demo/status.md --out /tmp/table-check.png --title "Check"
 ```
 
-There is no test runner. The check is the image: open it once and look at the header row, the
+One test covers the emoji hint (`python3 -m pytest tests`). The main check is the image: open it once and look at the header row, the
 numbers and any CJK text. Pillow is the only runtime dependency.
 
 ## What a good patch has

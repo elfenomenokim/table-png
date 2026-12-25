@@ -3,6 +3,17 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses `MAJOR.MINOR.PATCH`.
 
+## [0.1.4] - 2026-12-26
+
+### Fixed
+
+- When Pillow cannot join flags, skin tones or joined emoji (no `fribidi` library), the command now says so on standard error with the way to fix it, instead of silently drawing boxes.
+
+### Changed
+
+- README rewritten for a first-time user in English and Korean; options, input formats, fonts, emoji and limits moved to `docs/reference.md` and `docs/ko/reference.md`.
+- Package and repository description.
+
 ## [0.1.3] - 2026-11-18
 
 ### Fixed
